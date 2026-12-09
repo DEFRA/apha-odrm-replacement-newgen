@@ -40,6 +40,26 @@ We are replacing the on-prem IBM Content Manager and IBM Records Manager with Ne
 - **Email Gateway (MS Exchange)** - sends/receives email notifications.
 - **AWS services** - IAM, Secrets Manager, S3, EC2, PostgreSQL on RDS, Amazon CloudWatch.
 
+## Infrastructure Migration (On-Prem to AWS)
+
+Alongside the application replacement, the hosting infrastructure is moving from on-prem IBM to AWS cloud:
+
+- Migrate workloads currently running on-prem (IBM Content Manager, IBM Records Manager) to AWS-hosted services.
+- Host Newgen RMS and Newgen OmniDocs on AWS EC2 running Red Hat JBoss Enterprise Application Platform.
+- Use managed AWS services for supporting infrastructure: IAM, Secrets Manager, S3, PostgreSQL on RDS, Amazon CloudWatch.
+- Ensure secure connectivity via AWS VPC and SSO/HTTPS for user access.
+
+## Data Migration Strategy
+
+A dedicated data migration effort is required to move existing records and documents from the legacy on-prem IBM systems into the new AWS-hosted Newgen platform:
+
+- Migrate existing records and metadata from IBM Records Manager into Newgen RMS.
+- Migrate existing documents and content from IBM Content Manager into Newgen OmniDocs.
+- Define data mapping and transformation rules between legacy and target schemas.
+- Validate data integrity and completeness post-migration (reconciliation checks).
+- Plan a cutover/rollback approach to minimize downtime and risk.
+- Archive or decommission legacy on-prem systems once migration is validated.
+
 ## Getting Started
 
 More detailed setup instructions, architecture documentation, and contribution guidelines will be added as the project progresses.
