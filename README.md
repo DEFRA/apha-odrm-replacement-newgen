@@ -1,6 +1,6 @@
-﻿# ODRM Replacement — NewGen Solution
+﻿# SAM ODRM (Operational Document and Records Management) Replacement — Newgen Solution
 
-This repository supports the Newgen component of the DEFRA ODRM replacement programme for the DEFRA Animal and Plant Health Agency (APHA). It focuses on replacing the legacy IBM Content Manager and IBM Records Manager capabilities with Newgen OmniDocs and Newgen Records Management System (RMS).
+This repository supports the Newgen component of the DEFRA SAM ODRM (Operational Document and Records Management) replacement programme for the DEFRA Animal and Plant Health Agency (APHA). It focuses on replacing the legacy IBM Content Manager and IBM Records Manager capabilities with Newgen OmniDocs and Newgen Records Management System (RMS).
 
 **Source status:** Architecture and environment details are based on the project HLD/HLSA (DEFRA HLSA - Newgen ODRM Replacement) materials and the supporting requirements documents in this workspace. Where the source documents differ or leave items unresolved, those items are identified as open decisions below.
 
@@ -8,9 +8,9 @@ This repository supports the Newgen component of the DEFRA ODRM replacement prog
 
 - Replace legacy IBM Content Manager document management capabilities with Newgen OmniDocs.
 - Replace legacy IBM Records Manager records management capabilities with Newgen RMS.
-- Retire bespoke IBM/ODRM integration components where native Pega and NewGen capabilities provide a simpler supported alternative.
+- Retire bespoke IBM/ODRM integration components where native Pega and Newgen capabilities provide a simpler supported alternative.
 - Improve maintainability, reliability, scalability, security and operational supportability.
-- Integrate Pega Infinity 25.1 with NewGen through supported REST APIs.
+- Integrate Pega Infinity 25.1 with Newgen through supported REST APIs.
 - Preserve documents, records, metadata, relationships and governance information during migration with validation and reconciliation.
 - Align deployment and operations with applicable DEFRA engineering and AWS cloud standards.
 
@@ -18,16 +18,16 @@ This repository supports the Newgen component of the DEFRA ODRM replacement prog
 
 | Area | Target state |
 |---|---|
-| ECM | NewGen OmniDocs 12.2 |
-| Records management | NewGen RMS 5.0 |
+| ECM | Newgen OmniDocs 12.2 |
+| Records management | Newgen RMS 5.0 |
 | Application server | JBoss EAP 8.0 Update 3 |
 | Java runtime | OpenJDK 17, 64-bit |
 | Database | PostgreSQL 17.2 on Amazon RDS |
 | Document storage | Amazon S3 |
 | Compute | Two EC2 instances per environment, hosted in private subnets |
-| API | NewGen REST API / WebAPI |
+| API | Newgen REST API / WebAPI |
 | Case management | Pega Infinity 25.1 |
-| Integration | NewGen REST APIs and Newgen WebAPI |
+| Integration | Newgen REST APIs and Newgen WebAPI |
 | Identity | Microsoft Entra ID / OIDC for RM web access |
 | Migration | RapidPro ETL |
 | Monitoring | Amazon CloudWatch |
@@ -36,14 +36,14 @@ This repository supports the Newgen component of the DEFRA ODRM replacement prog
 ## Target Architecture
 
 ```
-Defra AWS — NewGen environment
+Defra AWS — Newgen environment
 └── Private application subnets
     ├── Pega Infinity 25.1 (Case management)
     │     └── HTTPS REST API ──► ALB / optional NLB (TLS 1.2+)
     ├── Microsoft Exchange (Email gateway)
     │     └── Email notification / correspondence
-    ├── EC2 1 — JBoss EAP 8.0 (NewGen API / OmniDocs / RMS)
-    ├── EC2 2 — JBoss EAP 8.0 (NewGen API / OmniDocs / RMS)
+    ├── EC2 1 — JBoss EAP 8.0 (Newgen API / OmniDocs / RMS)
+    ├── EC2 2 — JBoss EAP 8.0 (Newgen API / OmniDocs / RMS)
     ├── PostgreSQL 17.2 RDS (metadata and records)
     ├── Amazon S3 (document content)
     ├── AWS Secrets Manager
@@ -55,23 +55,23 @@ Detailed architecture information is available in Solution-Architecture.md.
 
 ## Key Workflows
 
-### Pega calls NewGen
+### Pega calls Newgen
 
 1. Pega resolves the REST Connector and authentication profile.
-2. Pega sends an HTTPS request to the NewGen WebAPI through the ALB or approved private network route.
-3. NewGen validates the caller, processes the request, and accesses OmniDocs/RMS.
+2. Pega sends an HTTPS request to the Newgen WebAPI through the ALB or approved private network route.
+3. Newgen validates the caller, processes the request, and accesses OmniDocs/RMS.
 4. Metadata is read or written in PostgreSQL RDS.
 5. Document content is read or written in Amazon S3.
 6. Pega receives the API response and continues the case or correspondence workflow.
 
-NewGen operations include:
+Newgen operations include:
 
 - Store, retrieve and update documents.
 - Get document metadata and search for documents.
 - Declare a document as a record.
 - Delete documents where authorised.
 
-Configuration and open integration decisions are documented in Pega-Calling-NewGen-WebAPI.md.
+Configuration and open integration decisions are documented in Pega-Calling-Newgen-WebAPI.md.
 
 ### Migration from IBM ODRM
 
@@ -84,14 +84,14 @@ RapidPro ETL - AWS Shared Services
     │
     │ extract, transform and stage
     ▼
-NewGen REST API
+Newgen REST API
     │
     ├──► PostgreSQL RDS: metadata and records
     │
     └──► Amazon S3: document content
 ```
 
-RapidPro migrates data and files from on-premises ODRM, stages transformed records, calls the NewGen API, and provides reconciliation output for validation and acceptance.
+RapidPro migrates data and files from on-premises ODRM, stages transformed records, calls the Newgen API, and provides reconciliation output for validation and acceptance.
 
 ## AWS Infrastructure
 
@@ -103,7 +103,7 @@ Each environment is provisioned by the Cloud Centre of Excellence (CCoE) and sho
 | Private subnets | Host EC2, RDS and internal application resources |
 | ALB | Preferred HTTPS entry point for the REST API and application access |
 | Optional NLB | Static IP or required L4 routing; use only when the approved design requires it |
-| EC2 | Host JBoss EAP, NewGen OmniDocs, RMS and REST API |
+| EC2 | Host JBoss EAP, Newgen OmniDocs, RMS and REST API |
 | RDS PostgreSQL | Store metadata and records data |
 | S3 | Store actual document content |
 | Secrets Manager | Store database and application credentials |
@@ -138,10 +138,10 @@ The environment requirements and CCoE activities are documented in Environments.
 
 ## Identity and Access
 
-- Pega-to-NewGen authentication is to be confirmed as OAuth2 client credentials, API key or mTLS.
+- Pega-to-Newgen authentication is to be confirmed as OAuth2 client credentials, API key or mTLS.
 - RM User and RM Admin access to the RMS browser interface is designed around Microsoft Entra ID OIDC/SSO.
 - OIDC redirect URIs, claims, role mappings and break-glass accounts must be confirmed and tested.
-- Pega, NewGen and migration service accounts should be separate and approved by the owning teams.
+- Pega, Newgen and migration service accounts should be separate and approved by the owning teams.
 
 Identity details are maintained in ODRM-OIDC-Configuration.md.
 
@@ -157,14 +157,14 @@ Identity details are maintained in ODRM-OIDC-Configuration.md.
 
 The following items require confirmation before implementation is complete:
 
-1. Confirm the Pega-to-NewGen authentication mechanism.
-2. Confirm the final NewGen RESTAPI & WebAPI specification and endpoint paths.
+1. Confirm the Pega-to-Newgen authentication mechanism.
+2. Confirm the final Newgen RESTAPI & WebAPI specification and endpoint paths.
 3. Confirm VPC connectivity: peering, Transit Gateway, PrivateLink or an approved private/public route.
 4. Confirm whether the load-balancer pattern requires ALB only or ALB in front of NLB.
-5. Confirm the NewGen OIDC configuration, redirect URI, claims and role mapping.
+5. Confirm the Newgen OIDC configuration, redirect URI, claims and role mapping.
 6. Confirm EC2, RDS and S3 sizing based on concurrent users and document/record volume.
 7. Confirm the CCoE-approved RHEL AMI and exact Linux distribution.
-8. Confirm the exact NewGen OmniDocs 12.2 build and RMS package.
+8. Confirm the exact Newgen OmniDocs 12.2 build and RMS package.
 9. Confirm RDS backup retention, RPO/RTO, S3 lifecycle and record-retention requirements.
 10. Confirm hardened installation procedures for Pre-Prod and Prod.
 11. Confirm migration reconciliation rules and formal business sign-off process.
