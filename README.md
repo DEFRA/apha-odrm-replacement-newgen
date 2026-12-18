@@ -2,7 +2,7 @@
 
 ## About ODRM
 
-ODRM (Overseas Disease Risk Management) is an APHA (Animal and Plant Health Agency) system used to manage and assess disease risk associated with the import of animals, animal products, and other regulated goods from overseas. This repository contains the next-generation replacement of the existing ODRM system.
+ODRM (Operational Documents and Records Management) is an APHA (Animal and Plant Health Agency) system used to manage and assess disease risk associated with the import of animals, animal products, and other regulated goods from overseas. This repository contains the next-generation replacement of the existing ODRM system.
 
 ## Project Background
 
