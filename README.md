@@ -1,6 +1,6 @@
 ﻿# SAM ODRM (Operational Document and Records Management) Replacement — Newgen Solution
 
-This repository supports the Newgen component of the DEFRA SAM ODRM (Operational Document and Records Management) replacement programme for the DEFRA Animal and Plant Health Agency (APHA). It focuses on replacing the legacy IBM Content Manager and IBM Records Manager capabilities with Newgen OmniDocs and Newgen Records Management System (RMS).
+This repository supports the Newgen implementation and integration activities of the DEFRA SAM ODRM (Operational Document and Records Management) replacement programme for the DEFRA Animal and Plant Health Agency (APHA).
 
 **Source status:** Architecture and environment details are based on the project HLD/HLSA (DEFRA HLSA - Newgen ODRM Replacement) materials and the supporting requirements documents in this workspace. Where the source documents differ or leave items unresolved, those items are identified as open decisions below.
 
