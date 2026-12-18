@@ -1,8 +1,8 @@
 ﻿# SAM ODRM (Operational Document and Records Management) Replacement — Newgen Solution
 
-This repository supports the Newgen implementation and integration activities of the DEFRA SAM ODRM (Operational Document and Records Management) replacement programme for the DEFRA Animal and Plant Health Agency (APHA).
+This repository supports the Newgen implementation and integration activities of the Defra SAM ODRM (Operational Document and Records Management) replacement programme for the Defra Animal and Plant Health Agency (APHA).
 
-**Source status:** Architecture and environment details are based on the project HLD/HLSA (DEFRA HLSA - Newgen ODRM Replacement) materials and the supporting requirements documents in this workspace. Where the source documents differ or leave items unresolved, those items are identified as open decisions below.
+**Source status:** Architecture and environment details are based on the project HLD/HLSA (Defra HLSA - Newgen ODRM Replacement) materials and the supporting requirements documents in this workspace. Where the source documents differ or leave items unresolved, those items are identified as open decisions below.
 
 ## Project Objectives
 
@@ -12,7 +12,7 @@ This repository supports the Newgen implementation and integration activities of
 - Improve maintainability, reliability, scalability, security and operational supportability.
 - Integrate Pega Infinity 25.1 with Newgen through supported REST APIs.
 - Preserve documents, records, metadata, relationships and governance information during migration with validation and reconciliation.
-- Align deployment and operations with applicable DEFRA engineering and AWS cloud standards.
+- Align deployment and operations with applicable Defra engineering and AWS cloud standards.
 
 ## Solution Summary
 
@@ -158,7 +158,7 @@ Identity details are maintained in ODRM-OIDC-Configuration.md.
 The following items require confirmation before implementation is complete:
 
 1. Confirm the Pega-to-Newgen authentication mechanism.
-2. Confirm the final Newgen RESTAPI & WebAPI specification and endpoint paths.
+2. Confirm the final Newgen REST API & WebAPI specification and endpoint paths.
 3. Confirm VPC connectivity: peering, Transit Gateway, PrivateLink or an approved private/public route.
 4. Confirm whether the load-balancer pattern requires ALB only or ALB in front of NLB.
 5. Confirm the Newgen OIDC configuration, redirect URI, claims and role mapping.
