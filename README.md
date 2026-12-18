@@ -169,3 +169,39 @@ The following items require confirmation before implementation is complete:
 10. Confirm hardened installation procedures for Pre-Prod and Prod.
 11. Confirm migration reconciliation rules and formal business sign-off process.
 12. Complete and approve the operational runbooks and support model.
+
+## Glossary
+
+| Acronym | Full form |
+|---|---|
+| ALB | Application Load Balancer |
+| AMI | Amazon Machine Image |
+| APHA | Animal and Plant Health Agency |
+| API | Application Programming Interface |
+| ARN | Amazon Resource Name |
+| AWS | Amazon Web Services |
+| CCoE | Cloud Centre of Excellence |
+| DNS | Domain Name System |
+| EAP | Enterprise Application Platform |
+| EC2 | Elastic Compute Cloud |
+| ECM | Enterprise Content Management |
+| ETL | Extract, Transform, Load |
+| HTTPS | Hypertext Transfer Protocol Secure |
+| IAM | Identity and Access Management |
+| IBM | International Business Machines |
+| KMS | Key Management Service |
+| mTLS | Mutual Transport Layer Security |
+| NLB | Network Load Balancer |
+| ODRM | Operational Document and Records Management |
+| OIDC | OpenID Connect |
+| RDS | Relational Database Service |
+| REST | Representational State Transfer |
+| RHEL | Red Hat Enterprise Linux |
+| RMS | Records Management System |
+| RPO | Recovery Point Objective |
+| RTO | Recovery Time Objective |
+| S3 | Simple Storage Service |
+| SIT | System Integration Testing |
+| TLS | Transport Layer Security |
+| UAT | User Acceptance Testing |
+| VPC | Virtual Private Cloud |
